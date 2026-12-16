@@ -1,4 +1,4 @@
-//#region src/sanitize.ts
+// src/sanitize.ts
 function e(t, n = /* @__PURE__ */ new Set(), r = /* @__PURE__ */ new WeakSet()) {
 	if (t == null) return t;
 	let i = typeof t;
@@ -63,8 +63,7 @@ function e(t, n = /* @__PURE__ */ new Set(), r = /* @__PURE__ */ new WeakSet()) 
 	}
 	return o;
 }
-//#endregion
-//#region src/idb.ts
+// src/idb.ts
 var t = class {
 	constructor(e) {
 		this.config = e, this.dbVersion = 1;
@@ -119,7 +118,7 @@ var t = class {
 	}
 	cleanup(e, t) {
 		return this.withDB("readwrite", async (n) => {
-			await this.deleteByCursor(n.index("timestamp").openCursor(IDBKeyRange.upperBound(e)), n, Infinity);
+			await this.deleteByCursor(n.index("timestamp").openCursor(IDBKeyRange.upperBound(e)), n, 1e400);
 			let r = await this.req(n.count());
 			r > t && await this.deleteByCursor(n.index("timestamp").openCursor(), n, r - t);
 		});
@@ -289,5 +288,4 @@ var t = class {
 		return `${Date.now()}_${Math.random().toString(36).slice(2, 11)}`;
 	}
 };
-//#endregion
 export { n as ErrorStorage, e as sanitize };
